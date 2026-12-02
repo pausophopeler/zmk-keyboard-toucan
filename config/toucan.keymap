@@ -55,80 +55,76 @@
             bindings = <&mo>, <&kp>;
         };
 
-        notion_callout: notion_callout {
+        // Q: concept, end of line: 'C: ' pink italic
+        notion_tag_concept: notion_tag_concept {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
             tap-ms = <30>;
             bindings
                 = <&kp FSLH>
-                , <&kp C>
-                , <&kp A>
-                , <&kp L>
-                , <&kp L>
-                , <&kp O>
-                , <&kp U>
-                , <&kp T>
+                , <&kp P>
+                , <&kp I>
+                , <&kp N>
+                , <&macro_wait_time 250>
+                , <&kp K>
+                , <&macro_wait_time 30>
                 , <&kp RET>
-                ;
-        };
-
-        notion_toggle: notion_toggle {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <30>;
-            tap-ms = <30>;
-            bindings
-                = <&kp GT>
+                , <&kp LG(A)>
+                , <&kp LEFT>
+                , <&kp LS(C)>
+                , <&kp COLON>
                 , <&kp SPACE>
-                ;
-        };
-
-        notion_italic_blue: notion_italic_blue {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <30>;
-            tap-ms = <30>;
-            bindings
-                = <&kp FSLH>
-                , <&kp B>
-                , <&kp L>
-                , <&kp U>
-                , <&kp E>
-                , <&kp RET>
                 , <&kp LG(A)>
                 , <&kp LG(I)>
+                , <&kp RIGHT>
                 ;
         };
 
-        notion_bold_red: notion_bold_red {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <30>;
-            tap-ms = <30>;
-            bindings
-                = <&kp FSLH>
-                , <&kp R>
-                , <&kp E>
-                , <&kp D>
-                , <&kp RET>
-                , <&kp LG(A)>
-                , <&kp LG(B)>
-                ;
-        };
-
-        notion_reapply_color: notion_reapply_color {
+        // R: status, end of line: 'U: '
+        notion_tag_update: notion_tag_update {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
             tap-ms = <30>;
             bindings
                 = <&kp LG(A)>
-                , <&kp LG(LS(H))>
+                , <&kp LEFT>
+                , <&kp LS(U)>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp LG(A)>
+                , <&kp RIGHT>
                 ;
         };
 
-        notion_bold_green: notion_bold_green {
+        // T: risk, end of line: 'R: ' bold red
+        notion_tag_risk: notion_tag_risk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp FSLH>
+                , <&kp R>
+                , <&kp E>
+                , <&macro_wait_time 250>
+                , <&kp D>
+                , <&macro_wait_time 30>
+                , <&kp RET>
+                , <&kp LG(A)>
+                , <&kp LEFT>
+                , <&kp LS(R)>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp LG(A)>
+                , <&kp LG(B)>
+                , <&kp RIGHT>
+                ;
+        };
+
+        // A: decision, end of line: 'D: ' bold green
+        notion_tag_decision: notion_tag_decision {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
@@ -139,14 +135,23 @@
                 , <&kp R>
                 , <&kp E>
                 , <&kp E>
+                , <&macro_wait_time 250>
                 , <&kp N>
+                , <&macro_wait_time 30>
                 , <&kp RET>
                 , <&kp LG(A)>
+                , <&kp LEFT>
+                , <&kp LS(D)>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp LG(A)>
                 , <&kp LG(B)>
+                , <&kp RIGHT>
                 ;
         };
 
-        notion_italic_orange: notion_italic_orange {
+        // S: item to clarify, end of line: '?: ' italic orange
+        notion_tag_clarify: notion_tag_clarify {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
@@ -158,13 +163,50 @@
                 , <&kp A>
                 , <&kp N>
                 , <&kp G>
+                , <&macro_wait_time 250>
                 , <&kp E>
+                , <&macro_wait_time 30>
                 , <&kp RET>
                 , <&kp LG(A)>
+                , <&kp LEFT>
+                , <&kp QMARK>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp LG(A)>
                 , <&kp LG(I)>
+                , <&kp RIGHT>
                 ;
         };
 
+        // G: question I owe them, end of line: '^: ' bold orange
+        notion_tag_owe: notion_tag_owe {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp FSLH>
+                , <&kp O>
+                , <&kp R>
+                , <&kp A>
+                , <&kp N>
+                , <&kp G>
+                , <&macro_wait_time 250>
+                , <&kp E>
+                , <&macro_wait_time 30>
+                , <&kp RET>
+                , <&kp LG(A)>
+                , <&kp LEFT>
+                , <&kp CARET>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp LG(A)>
+                , <&kp LG(B)>
+                , <&kp RIGHT>
+                ;
+        };
+
+        // D: revisit later, end of line: yellow background
         notion_highlight_yellow: notion_highlight_yellow {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -188,12 +230,49 @@
                 , <&kp O>
                 , <&kp U>
                 , <&kp N>
+                , <&macro_wait_time 250>
                 , <&kp D>
+                , <&macro_wait_time 30>
                 , <&kp RET>
                 ;
         };
 
-        notion_todo: notion_todo {
+        // W: client quote/ask, new line: blue quote block
+        notion_quote_client: notion_quote_client {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp DQT>
+                , <&macro_wait_time 250>
+                , <&kp SPACE>
+                , <&macro_wait_time 30>
+                , <&kp FSLH>
+                , <&kp B>
+                , <&kp L>
+                , <&kp U>
+                , <&macro_wait_time 250>
+                , <&kp E>
+                , <&macro_wait_time 30>
+                , <&kp RET>
+                ;
+        };
+
+        // E: toggle list (parking lot), new line
+        notion_toggle: notion_toggle {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp GT>
+                , <&kp SPACE>
+                ;
+        };
+
+        // F: task, new line: to-do + 'T: @' (type the owner)
+        notion_task: notion_task {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
@@ -202,18 +281,129 @@
                 = <&kp LBKT>
                 , <&kp RBKT>
                 , <&kp SPACE>
+                , <&kp LS(T)>
+                , <&kp COLON>
+                , <&kp SPACE>
+                , <&kp AT>
                 ;
         };
 
-        notion_heading: notion_heading {
+        // Z: concept callout, new line: pink
+        notion_callout_concept: notion_callout_concept {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <30>;
             tap-ms = <30>;
             bindings
-                = <&kp HASH>
-                , <&kp HASH>
+                = <&kp FSLH>
+                , <&kp C>
+                , <&kp A>
+                , <&kp L>
+                , <&kp L>
+                , <&kp O>
+                , <&kp U>
+                , <&macro_wait_time 250>
+                , <&kp T>
+                , <&kp RET>
+                , <&macro_wait_time 30>
+                , <&kp FSLH>
+                , <&kp P>
+                , <&kp I>
+                , <&kp N>
+                , <&kp K>
                 , <&kp SPACE>
+                , <&kp B>
+                , <&kp A>
+                , <&kp C>
+                , <&kp K>
+                , <&kp G>
+                , <&kp R>
+                , <&kp O>
+                , <&kp U>
+                , <&kp N>
+                , <&macro_wait_time 250>
+                , <&kp D>
+                , <&macro_wait_time 30>
+                , <&kp RET>
+                ;
+        };
+
+        // X: client callout, new line: blue
+        notion_callout_client: notion_callout_client {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp FSLH>
+                , <&kp C>
+                , <&kp A>
+                , <&kp L>
+                , <&kp L>
+                , <&kp O>
+                , <&kp U>
+                , <&macro_wait_time 250>
+                , <&kp T>
+                , <&kp RET>
+                , <&macro_wait_time 30>
+                , <&kp FSLH>
+                , <&kp B>
+                , <&kp L>
+                , <&kp U>
+                , <&kp E>
+                , <&kp SPACE>
+                , <&kp B>
+                , <&kp A>
+                , <&kp C>
+                , <&kp K>
+                , <&kp G>
+                , <&kp R>
+                , <&kp O>
+                , <&kp U>
+                , <&kp N>
+                , <&macro_wait_time 250>
+                , <&kp D>
+                , <&macro_wait_time 30>
+                , <&kp RET>
+                ;
+        };
+
+        // C: risk callout, new line: red
+        notion_callout_risk: notion_callout_risk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <30>;
+            tap-ms = <30>;
+            bindings
+                = <&kp FSLH>
+                , <&kp C>
+                , <&kp A>
+                , <&kp L>
+                , <&kp L>
+                , <&kp O>
+                , <&kp U>
+                , <&macro_wait_time 250>
+                , <&kp T>
+                , <&kp RET>
+                , <&macro_wait_time 30>
+                , <&kp FSLH>
+                , <&kp R>
+                , <&kp E>
+                , <&kp D>
+                , <&kp SPACE>
+                , <&kp B>
+                , <&kp A>
+                , <&kp C>
+                , <&kp K>
+                , <&kp G>
+                , <&kp R>
+                , <&kp O>
+                , <&kp U>
+                , <&kp N>
+                , <&macro_wait_time 250>
+                , <&kp D>
+                , <&macro_wait_time 30>
+                , <&kp RET>
                 ;
         };
 
@@ -283,7 +473,7 @@
         adj {
             display-name = "ADJ";
             bindings = <
-&kp LG(LA(ESC))  &notion_callout  &notion_italic_blue  &notion_toggle  &notion_reapply_color  &notion_bold_red  &kp C_VOL_DN  &kp C_MUTE  &kp C_VOL_UP  &kp C_BRI_DN  &kp C_BRI_UP  &kp BSPC  &kp LCTRL  &notion_bold_green  &notion_italic_orange  &notion_highlight_yellow  &notion_todo  &notion_heading  &kp LC(LG(Q))  &kp C_VOICE_COMMAND  &kp LG(LA(LC(LS(K))))  &kp LA(SPACE)  &trans  &trans  &trans  &trans  &kp LC(LS(TAB))  &kp LG(LS(RBKT))  &kp LG(GRAVE)  &kp RA(GRAVE)  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &kp LGUI  &mo NAV  &kp SPACE  &kp RET  &mo SYM  &kp RALT
+&kp LG(LA(ESC))  &notion_tag_concept  &notion_quote_client  &notion_toggle  &notion_tag_update  &notion_tag_risk  &kp C_VOL_DN  &kp C_MUTE  &kp C_VOL_UP  &kp C_BRI_DN  &kp C_BRI_UP  &kp BSPC  &kp LCTRL  &notion_tag_decision  &notion_tag_clarify  &notion_highlight_yellow  &notion_task  &notion_tag_owe  &kp LC(LG(Q))  &kp C_VOICE_COMMAND  &kp LG(LA(LC(LS(K))))  &kp LA(SPACE)  &trans  &trans  &trans  &notion_callout_concept  &notion_callout_client  &notion_callout_risk  &kp LG(GRAVE)  &kp RA(GRAVE)  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &kp LGUI  &mo NAV  &kp SPACE  &kp RET  &mo SYM  &kp RALT
             >;
         };
 
@@ -300,7 +490,7 @@
             // Toucan low-right (, / . keys)      = ⌥⌘←  ⌥⌘→  (moved from NUM layer)
 
             bindings = <
-&trans  &kp LS(LG(LEFT))  &kp UP  &kp DOWN  &kp LS(LG(RIGHT))  &trans  &kp LS(LA(LEFT))  &kp LS(LA(RIGHT))  &kp LG(LS(V))  &kp LG(LA(LS(V)))  &trans  &trans  &trans  &kp LS(SPACE)  &kp LC(KP_MINUS)  &kp LC(KP_PLUS)  &kp INS  &trans  &kp LA(LEFT)  &kp LA(RIGHT)  &kp LC(LS(V))  &kp LC(LA(V))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LG(LEFT)  &kp LG(RIGHT)  &kp LG(LA(LEFT))  &kp LG(LA(RIGHT))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LS(LG(LEFT))  &kp UP  &kp DOWN  &kp LS(LG(RIGHT))  &trans  &kp LS(LA(LEFT))  &kp LS(LA(RIGHT))  &kp LG(LS(V))  &kp LG(LA(LS(V)))  &trans  &trans  &trans  &kp LS(SPACE)  &kp LC(KP_MINUS)  &kp LC(KP_PLUS)  &kp INS  &trans  &kp LA(LEFT)  &kp LA(RIGHT)  &kp LC(LS(V))  &kp LC(LA(V))  &trans  &trans  &trans  &trans  &kp LC(LS(TAB))  &kp LG(LS(RBKT))  &trans  &trans  &kp LG(LEFT)  &kp LG(RIGHT)  &kp LG(LA(LEFT))  &kp LG(LA(RIGHT))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 

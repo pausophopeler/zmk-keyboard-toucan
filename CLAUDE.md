@@ -54,7 +54,7 @@ GRAPHITE is a full alternate letter layout for typing practice, added after the 
 - **`hrm`** (home row mods, balanced flavor, 250ms term): tap = letter, hold = modifier. BASE uses A/S/D/F → Ctrl/Alt/Gui/Shift and J/K/L/`;` → Shift/Gui/Alt/Ctrl; GRAPHITE remaps the same modifiers onto N/R/T/S and H/A/E/I.
 - **`hyper_meh`** (mod-morph, bottom-left pinky, BASE & GRAPHITE): tap alone = Hyper (⌘⌥⌃⇧), tap while holding Shift = Meh (⌥⌃⇧, no ⌘).
 - **`td_slash_caps`** (tap-dance, bottom-right pinky, 200ms window, BASE & GRAPHITE): 1 tap = `/`, 2 taps = Caps Lock.
-- **`notion_*` macros** (ADJ layer, top two rows): type Notion slash-commands/markdown shortcuts and apply text color/bold/italic — e.g. `notion_callout`, `notion_todo`, `notion_bold_red`, `notion_highlight_yellow`. See macro definitions at the top of `config/toucan.keymap`.
+- **`notion_*` macros** (ADJ layer, left hand Q-T, A-G, Z-C): Notion meeting-note tags matched to the Post-Meeting Sweep shorthand (C: U: R: D: ?: ^: T:, blue quote block, pink/blue/red callouts, yellow revisit). End-of-line `notion_tag_*` keys style the current block and prefix the tag; `notion_quote_client`, `notion_toggle`, `notion_task` and `notion_callout_*` start a new block. Slash queries use `&macro_wait_time 250` before Enter. Browser prev/next tab moved from ADJ X/C to G Layer X/C. See `docs/keymap-reference.md`.
 
 ### Combos
 

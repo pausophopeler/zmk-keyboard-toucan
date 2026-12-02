@@ -73,18 +73,32 @@ Full alternate letter layout for typing practice, toggled on/off via combo. Same
 
 ### Notion macros
 
-| Key | Macro | Result |
-|---|---|---|
-| Q | notion_callout | Opens `/callout` block |
-| W | notion_italic_blue | `/blue` → Enter → ⌘A → ⌘I |
-| E | notion_toggle | `> ` → creates toggle list block |
-| R | notion_reapply_color | ⌘A → ⌘⇧H (re-apply last color) |
-| T | notion_bold_red | `/red` → Enter → ⌘A → ⌘B |
-| A | notion_bold_green | `/green` → Enter → ⌘A → ⌘B |
-| S | notion_italic_orange | `/orange` → Enter → ⌘A → ⌘I |
-| D | notion_highlight_yellow | Types `/yellow background` → Enter |
-| F | notion_todo | `[] ` → creates to-do checkbox |
-| G | notion_heading | `## ` → creates Heading 2 block |
+Meeting-note tags, matched to the Post-Meeting Sweep shorthand. The sweep reads tag text on lines, block type for quotes, and background color for callouts.
+
+**End-of-line keys:** type the line, then press. The key colors and styles the block, adds the tag at the start, and leaves the cursor at the end.
+
+| Key | Macro | Result | Sweep reads it as |
+|---|---|---|---|
+| Q | notion_tag_concept | `C: ` pink italic | Insight |
+| R | notion_tag_update | `U: ` | Update |
+| T | notion_tag_risk | `R: ` bold red | Risk/Issue |
+| A | notion_tag_decision | `D: ` bold green | Decision |
+| S | notion_tag_clarify | `?: ` italic orange | Item to clarify |
+| G | notion_tag_owe | `^: ` bold orange | Question I owe (task) |
+| D | notion_highlight_yellow | Yellow background | Revisit (summary only) |
+
+**New-line keys:** press on an empty line, then type.
+
+| Key | Macro | Result | Sweep reads it as |
+|---|---|---|---|
+| W | notion_quote_client | Blue quote block | Client ask/quote |
+| E | notion_toggle | `> ` toggle list | Parking lot (not swept) |
+| F | notion_task | `[] T: @` to-do, mention menu open for the owner | Task |
+| Z | notion_callout_concept | Pink callout | Insight |
+| X | notion_callout_client | Blue callout | Client ask/quote |
+| C | notion_callout_risk | Red callout | Risk/Issue |
+
+Slash queries pause 250 ms before Enter so Notion's menu filters first. If Notion picks the wrong item, raise the `macro_wait_time 250` in that macro.
 
 ### System/OS shortcuts
 
@@ -96,8 +110,6 @@ Full alternate letter layout for typing practice, toggled on/off via combo. Same
 | K | ⌘⌥⌃⇧K (Hyper+K) | Custom shortcut (likely Keyboard Maestro) |
 | L | ⌥Space | Alt app-launcher (Spotlight/Raycast/Alfred) |
 | Vol Down/Mute/Vol Up/Bri Down/Bri Up | Media keys | Standard media controls |
-| X | ⌃⇧Tab | Previous browser tab |
-| C | ⌘⇧] | Next browser tab |
 | V | ⌘\` | Cycle windows within current app |
 | B | Right-Option+\` | App-specific / AltGr use |
 | N, M, `,`, `.`, bottom-right pinky | `bt BT_SEL 0-4` | Select BT profile 0–4 |
@@ -115,6 +127,7 @@ Compressed spreadsheet/document navigation layer:
 | Mid-right | ⌥← / ⌥→ | Move by word |
 | Mid-right (K, L) | ⌃⇧V / ⌃⌥V | Paste plain / paste special (Windows) |
 | Low-right | ⌘← / ⌘→ | Jump to line start/end |
+| X / C | ⌃⇧Tab / ⌘⇧] | Previous / next browser tab (moved from ADJ) |
 
 ## NUM Layer (hold Z / hold Q on GRAPHITE)
 
