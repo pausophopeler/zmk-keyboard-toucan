@@ -244,9 +244,14 @@
             wait-ms = <30>;
             tap-ms = <30>;
             bindings
-                = <&kp DQT>
+                = <&kp FSLH>
+                , <&kp Q>
+                , <&kp U>
+                , <&kp O>
+                , <&kp T>
                 , <&macro_wait_time 250>
-                , <&kp SPACE>
+                , <&kp E>
+                , <&kp RET>
                 , <&macro_wait_time 30>
                 , <&kp FSLH>
                 , <&kp B>
