@@ -115,3 +115,5 @@ Custom shield in `boards/shields/nice_view_gem/`. Widgets: battery, layer name, 
 ## ZMK Studio
 
 Enabled on the left half only (see `build.yaml` snippet `studio-rpc-usb-uart` and `cmake-args: -DCONFIG_ZMK_STUDIO=y`). Connect the left half via USB to use ZMK Studio for live keymap editing without reflashing.
+
+Studio locking is on, so the keymap must keep a `&studio_unlock` key — currently Orange layer, position 29 (B on BASE). Press it when Studio shows "Unlock To Continue". Don't remove it without adding another (it was lost once in commit `3781292`). On macOS the serial port is `/dev/cu.usbmodem*`; if the USB product name shows "XIAO nRF52840 Plus" and a `XIAO-BOOT` drive is mounted, the board is in the bootloader, not ZMK.

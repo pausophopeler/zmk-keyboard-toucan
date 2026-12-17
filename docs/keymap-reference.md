@@ -135,8 +135,8 @@ Numpad layout (7/8/9, 4/5/6, 0/1/2/3, `.`, `+`, `-`) plus a few extras:
 
 | Key | Binding | What it does |
 |---|---|---|
-| A | ⌘⌥← | Custom/app-specific shortcut |
-| S | ⌘⌥→ | Custom/app-specific shortcut |
+| Q | `bt BT_CLR_ALL` | Clear **all** BT profile bonds |
+| E | `bt BT_CLR` | Clear the **current** BT profile's bond |
 | F | Page Up | Scroll up a page |
 | G | ⌘+ | Zoom in (right of Page Up) |
 | B | Page Down | Scroll down a page |
@@ -148,7 +148,8 @@ Numpad layout (7/8/9, 4/5/6, 0/1/2/3, `.`, `+`, `-`) plus a few extras:
 
 | Key | Binding | What it does |
 |---|---|---|
-| `'` (row 2, far-right) | `bt BT_CLR` | Clear current BT profile's bond |
+| B (row 3, BASE position) | `studio_unlock` | Unlock ZMK Studio (left half on USB) |
+| N (row 3) | `bt BT_CLR` | Clear current BT profile's bond |
 | Bottom-left pinky | `bt BT_CLR_ALL` | Clear all BT profile bonds |
 
 ## Combos (not tied to a single layer)
