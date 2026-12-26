@@ -23,6 +23,8 @@ struct status_state {
     int active_profile_index;
     bool active_profile_connected;
     bool active_profile_bonded;
+    uint8_t bt_cleared; // 0 = none, 1 = one profile, 2 = several
+    uint8_t bt_cleared_profile;
     uint8_t layer_index;
     const char *layer_label;
 #else

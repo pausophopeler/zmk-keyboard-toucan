@@ -54,6 +54,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     draw_profile_status(canvas, state);
     draw_battery_status(canvas, state);
     draw_battery_peripheral_status(canvas, state);
+    draw_bt_cleared_notice(canvas, state);
 }
 
 /**
@@ -167,6 +168,8 @@ static void set_output_status(struct zmk_widget_screen *widget,
     widget->state.active_profile_index = state->active_profile_index;
     widget->state.active_profile_connected = state->active_profile_connected;
     widget->state.active_profile_bonded = state->active_profile_bonded;
+    widget->state.bt_cleared = state->bt_cleared;
+    widget->state.bt_cleared_profile = state->bt_cleared_profile;
 
     draw_top(widget->obj, widget->cbuf, &widget->state);
 }
@@ -176,12 +179,45 @@ static void output_status_update_cb(struct output_status_state state) {
     SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) { set_output_status(widget, &state); }
 }
 
+// Detects any profile going from paired to unpaired, whatever caused it. The notice
+// stays until the active profile is paired again or another profile is selected.
+static uint8_t bt_cleared;
+static uint8_t bt_cleared_profile;
+
+static void update_bt_cleared(void) {
+    static uint32_t prev_bonded;
+    static int prev_active;
+
+    int active = zmk_ble_active_profile_index();
+    uint32_t bonded = 0;
+    for (int i = 0; i < ZMK_BLE_PROFILE_COUNT; i++) {
+        if (!zmk_ble_profile_is_open(i)) {
+            bonded |= BIT(i);
+        }
+    }
+
+    uint32_t lost = prev_bonded & ~bonded;
+    if (lost) {
+        bt_cleared = (lost & (lost - 1)) ? 2 : 1;
+        bt_cleared_profile = find_lsb_set(lost) - 1;
+    } else if (active != prev_active || (bonded & BIT(active))) {
+        bt_cleared = 0;
+    }
+
+    prev_bonded = bonded;
+    prev_active = active;
+}
+
 static struct output_status_state output_status_get_state(const zmk_event_t *_eh) {
+    update_bt_cleared();
+
     return (struct output_status_state){
         .selected_endpoint = zmk_endpoints_selected(),
         .active_profile_index = zmk_ble_active_profile_index(),
         .active_profile_connected = zmk_ble_active_profile_is_connected(),
         .active_profile_bonded = !zmk_ble_active_profile_is_open(),
+        .bt_cleared = bt_cleared,
+        .bt_cleared_profile = bt_cleared_profile,
     };
 }
 

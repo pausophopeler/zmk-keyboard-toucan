@@ -55,6 +55,16 @@
             bindings = <&mo>, <&kp>;
         };
 
+        // Bluetooth clear guard: must be held for 2 seconds, a tap does nothing.
+        // Use the *_CMD names, e.g. &bt_hold BT_CLR_CMD 0
+        bt_hold: bt_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <2000>;
+            flavor = "tap-preferred";
+            bindings = <&bt>, <&none>;
+        };
+
         // Q: concept, end of line: 'C: ' pink italic
         notion_tag_concept: notion_tag_concept {
             compatible = "zmk,behavior-macro";
@@ -471,7 +481,7 @@
         sym {
             display-name = "SYM";
             bindings = <
-&kp TAB  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC  &kp LCTRL  &trans  &trans  &trans  &trans  &trans  &kp MINUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH  &kp GRAVE  &kp LSHFT  &trans  &trans  &trans  &kp RA(RIGHT_ARROW)  &kp LC(LA(LG(M)))  &kp PLUS  &kp UNDER  &kp LBRC  &kp RBRC  &kp PIPE  &kp TILDE  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
+&kp TAB  &kp EXCL  &kp AT  &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp KP_MULTIPLY  &kp LPAR  &kp RPAR  &kp BSPC  &kp LCTRL  &trans  &trans  &trans  &trans  &trans  &kp PLUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH  &kp GRAVE  &kp LSHFT  &trans  &trans  &trans  &kp RA(RIGHT_ARROW)  &kp LC(LA(LG(M)))  &kp MINUS  &kp UNDER  &kp LBRC  &kp RBRC  &kp PIPE  &kp TILDE  &kp LGUI  &trans  &kp SPACE  &kp RET  &trans  &kp RALT
             >;
         };
 
@@ -502,14 +512,14 @@
         num_pad {
             display-name = "NUM";
             bindings = <
-&trans  &bt BT_CLR_ALL  &trans  &bt BT_CLR  &trans  &trans  &kp MINUS  &kp N7  &kp N8  &kp N9  &trans  &kp BSPC  &trans  &trans  &trans  &trans  &kp PG_UP  &kp LG(PLUS)  &kp PLUS  &kp N4  &kp N5  &kp N6  &trans  &trans  &trans  &trans  &trans  &trans  &kp PG_DN  &kp LG(UNDER)  &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &trans  &trans  &trans  &trans  &kp RET  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &kp MINUS  &kp N7  &kp N8  &kp N9  &trans  &kp BSPC  &trans  &trans  &trans  &trans  &kp PG_UP  &kp LG(PLUS)  &kp PLUS  &kp N4  &kp N5  &kp N6  &trans  &trans  &trans  &trans  &trans  &trans  &kp PG_DN  &kp LG(UNDER)  &kp N0  &kp N1  &kp N2  &kp N3  &kp DOT  &trans  &trans  &trans  &trans  &kp RET  &trans  &trans
             >;
         };
 
         orange {
             display-name = "Orange";
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &kp C_BRI_DN  &kp C_BRI_UP  &kp LC(UP)  &kp LC(LA(L))  &trans  &trans  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &studio_unlock  &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &kp C_BRI_DN  &kp C_BRI_UP  &kp LC(UP)  &kp LC(LA(L))  &trans  &trans  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &bt_hold BT_CLR_ALL_CMD 0  &trans  &trans  &trans  &trans  &studio_unlock  &bt_hold BT_CLR_CMD 0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };

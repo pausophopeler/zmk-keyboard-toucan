@@ -64,10 +64,10 @@ Full alternate letter layout for typing practice, toggled on/off via combo. Same
 | Key | Binding | What it does |
 |---|---|---|
 | Top row | `! @ # $ % ^ & * ( )` | Shifted number-row symbols |
-| Home row | `- = [ ] \ ` \` `` | Punctuation symbols |
+| Home row | `+ = [ ] \ ` \` `` | Punctuation symbols |
 | V (row 3) | ⌥→ | Move word right |
 | B (row 3) | ⌃⌥⌘M | Custom/app-specific shortcut |
-| N, M, `,` `.` `/` | `+ _ { } |` `~` | Shifted punctuation |
+| N, M, `,` `.` `/` | `- _ { } |` `~` | Shifted punctuation |
 
 ## ADJ Layer (right thumb 3)
 
@@ -135,8 +135,6 @@ Numpad layout (7/8/9, 4/5/6, 0/1/2/3, `.`, `+`, `-`) plus a few extras:
 
 | Key | Binding | What it does |
 |---|---|---|
-| Q | `bt BT_CLR_ALL` | Clear **all** BT profile bonds |
-| E | `bt BT_CLR` | Clear the **current** BT profile's bond |
 | F | Page Up | Scroll up a page |
 | G | ⌘+ | Zoom in (right of Page Up) |
 | B | Page Down | Scroll down a page |
@@ -149,8 +147,10 @@ Numpad layout (7/8/9, 4/5/6, 0/1/2/3, `.`, `+`, `-`) plus a few extras:
 | Key | Binding | What it does |
 |---|---|---|
 | B (row 3, BASE position) | `studio_unlock` | Unlock ZMK Studio (left half on USB) |
-| N (row 3) | `bt BT_CLR` | Clear current BT profile's bond |
-| Bottom-left pinky | `bt BT_CLR_ALL` | Clear all BT profile bonds |
+| N (row 3), **hold 2s** | `bt_hold BT_CLR_CMD 0` | Clear current BT profile's bond |
+| Bottom-left pinky, **hold 2s** | `bt_hold BT_CLR_ALL_CMD 0` | Clear all BT profile bonds |
+
+When a pairing is cleared, the left display shows a "CLEARED" box until that profile is paired again or another profile is selected.
 
 ## Combos (not tied to a single layer)
 

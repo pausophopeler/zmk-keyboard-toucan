@@ -10,6 +10,8 @@ struct output_status_state {
     int active_profile_index;
     bool active_profile_connected;
     bool active_profile_bonded;
+    uint8_t bt_cleared;
+    uint8_t bt_cleared_profile;
 };
 #else
 struct peripheral_status_state {

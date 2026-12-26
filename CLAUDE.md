@@ -54,6 +54,7 @@ GRAPHITE is a full alternate letter layout for typing practice, added after the 
 - **`hrm`** (home row mods, balanced flavor, 250ms term): tap = letter, hold = modifier. BASE uses A/S/D/F → Ctrl/Alt/Gui/Shift and J/K/L/`;` → Shift/Gui/Alt/Ctrl; GRAPHITE remaps the same modifiers onto N/R/T/S and H/A/E/I.
 - **`hyper_meh`** (mod-morph, bottom-left pinky, BASE & GRAPHITE): tap alone = Hyper (⌘⌥⌃⇧), tap while holding Shift = Meh (⌥⌃⇧, no ⌘).
 - **`td_slash_caps`** (tap-dance, bottom-right pinky, 200ms window, BASE & GRAPHITE): 1 tap = `/`, 2 taps = Caps Lock.
+- **`bt_hold`** (Orange layer, N and bottom-left pinky): Bluetooth clears need a 2s hold; tap does nothing. Pass the `_CMD` names (`&bt_hold BT_CLR_CMD 0`). Don't put bare `&bt BT_CLR`/`BT_CLR_ALL` on a layer reached by holding a typing key.
 - **`notion_*` macros** (ADJ layer, left hand Q-T, A-G, Z-C): Notion meeting-note tags matched to the Post-Meeting Sweep shorthand (C: U: R: D: ?: ^: T:, blue quote block, pink/blue/red callouts, yellow revisit). End-of-line `notion_tag_*` keys style the current block and prefix the tag; `notion_quote_client`, `notion_toggle`, `notion_task` and `notion_callout_*` start a new block. Slash queries use `&macro_wait_time 250` before Enter. Browser prev/next tab moved from ADJ X/C to G Layer X/C. See `docs/keymap-reference.md`.
 
 ### Combos
@@ -111,6 +112,8 @@ If idle battery life regresses, revert either knob independently: `report-rate-l
 ## Display (nice_view_gem)
 
 Custom shield in `boards/shields/nice_view_gem/`. Widgets: battery, layer name, output/BLE profile, sleep indicator. Font assets (QuinqueFive) are pre-compiled C files. Modify `custom_status_screen.c` and the `widgets/` files to change what the display shows.
+
+When a profile goes from paired to unpaired (any cause), `update_bt_cleared()` in `widgets/screen.c` triggers an inverted "BT n / CLEARED" box (`draw_bt_cleared_notice()` in `profile.c`), shown until that profile is re-paired or another is selected. It is not kept across a reboot.
 
 ## ZMK Studio
 
